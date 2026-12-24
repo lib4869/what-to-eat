@@ -144,11 +144,14 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-[100dvh] w-full flex justify-center bg-[#F6EDE2] sm:py-4">
+    <div className="h-full w-full flex justify-center bg-[#F6EDE2] sm:py-4 overflow-hidden">
       {/* Mobile portrait container */}
-      <div className="relative w-full max-w-[440px] min-h-[100dvh] sm:min-h-[calc(100dvh-2rem)] sm:max-h-[880px] sm:rounded-[34px] sm:border sm:border-[#EEDEC9] sm:shadow-[0_24px_60px_-24px_rgba(90,50,20,0.28)] bg-[#FFFBF5] flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-[440px] h-full sm:max-h-[880px] sm:rounded-[34px] sm:border sm:border-[#EEDEC9] sm:shadow-[0_24px_60px_-24px_rgba(90,50,20,0.28)] bg-[#FFFBF5] flex flex-col overflow-hidden">
         {/* Scrollable page body */}
-        <main className="flex-1 overflow-y-auto overscroll-contain">
+        <main
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
           {activeTab === 'decide' && (
             <DecideTab
               foods={foods}

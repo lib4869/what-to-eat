@@ -19,9 +19,12 @@
 }
 
 html,
-body {
+body,
+#root {
+  height: 100%;
   margin: 0;
   padding: 0;
+  overflow: hidden;
   background-color: #f6ede2;
   color: var(--text-main);
   font-family:
@@ -32,7 +35,8 @@ body {
 
 @media (max-width: 480px) {
   html,
-  body {
+  body,
+  #root {
     background-color: var(--bg-cream);
   }
 }
@@ -46,12 +50,14 @@ body {
   scrollbar-width: none;
 }
 
+/* Capacitor adjustMarginsForEdgeToEdge handles system bar insets natively;
+   keep only light visual breathing room here to avoid double padding. */
 .pt-safe {
-  padding-top: max(12px, var(--safe-top));
+  padding-top: 12px;
 }
 
 .pb-safe {
-  padding-bottom: max(12px, var(--safe-bottom));
+  padding-bottom: 8px;
 }
 
 /* Appetizing button press feedback */
