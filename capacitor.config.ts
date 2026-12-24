@@ -9,6 +9,7 @@ const config: CapacitorConfig = {
   },
   android: {
     backgroundColor: '#FFFBF5',
+    adjustMarginsForEdgeToEdge: 'force',
   },
 };
 
